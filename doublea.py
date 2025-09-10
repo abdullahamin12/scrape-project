@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 from rich import print
 import json, random, time, csv, re, os
 
-# ---------- SETTINGS ----------
+# SETTINGS 
 USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
@@ -10,7 +10,7 @@ USER_AGENTS = [
 ]
 
 MAX_PRODUCTS = 200
-BATCH_SIZE   = 10     # scrape 10 sequentially in one batch
+BATCH_SIZE   = 10     # scrape 10 sequentially in one batch 
 
 def fast_delay(a=0.5, b=1.5):
     time.sleep(random.uniform(a, b))
@@ -88,6 +88,7 @@ with sync_playwright() as playwright:
         extra_http_headers={"Accept-Language": "en-US,en;q=0.9"}
     )
     page = context.new_page()
+    #enter your url here
 
     page.goto("https://www.daraz.pk/catalog/?q=handfree", timeout=30000, wait_until="domcontentloaded")
     fast_delay()
